@@ -99,7 +99,7 @@ export default function ConsultingPage() {
         <div className="space-y-4">
           <BlurFade delay={BLUR_FADE_DELAY}>
             <div className="inline-block rounded-lg bg-foreground text-background px-3 py-1 text-sm">
-              Law Labs
+              Consulting
             </div>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 2}>
