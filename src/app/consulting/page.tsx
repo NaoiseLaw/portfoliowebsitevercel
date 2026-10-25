@@ -22,7 +22,7 @@ const services = [
   {
     title: "AI Enablement & Onboarding",
     description:
-      "Get your team actually using AI — not just signed up to it. I build personalised onboarding programmes, skill libraries, and 1:1 coaching sessions that stick. One sales leader I worked with reported a 10-13× productivity improvement within 8 weeks.",
+      "Get your team actually using AI — not just signed up to it. I build personalised onboarding programmes, skill libraries, and 1:1 coaching sessions that stick. One sales leader I worked with self-reported a 10-13× productivity improvement within 8 weeks.",
     tags: ["Windsurf", "Claude", "1:1 Coaching", "Skill Libraries"],
   },
   {
@@ -59,20 +59,20 @@ const services = [
 
 const proof = [
   {
-    metric: "25+ hrs/week",
-    label: "Saved across a 250-person company through 11 live automations",
+    metric: "25-35 hrs/week",
+    label: "Estimated time saved across a 250-person company through 10+ live automations",
   },
   {
     metric: "10-13×",
-    label: "Productivity improvement for one sales leader within 8 weeks of AI onboarding",
+    label: "Self-reported productivity improvement for one sales leader within 8 weeks of AI onboarding",
   },
   {
-    metric: "40+ people",
-    label: "Enabled across 7 teams with personalised AI tooling packages",
+    metric: "17 people",
+    label: "Onboarded across 7 pods with personalised AI tooling packages",
   },
   {
-    metric: "18 agents",
-    label: "Across 3 production multi-agent systems, including a company-wide OKR platform",
+    metric: "12+ agents",
+    label: "Across production multi-agent systems, including a company-wide OKR platform",
   },
 ];
 
