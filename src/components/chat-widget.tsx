@@ -12,7 +12,14 @@ interface ChatWidgetProps {
   className?: string;
 }
 
-export default function ChatWidget({ className = '' }: ChatWidgetProps) {
+// Off while the Gemini account has no credit (every message failed with a 402).
+const CHAT_ENABLED = false;
+
+export default function ChatWidget(props: ChatWidgetProps) {
+  return CHAT_ENABLED ? <ChatPanel {...props} /> : null;
+}
+
+function ChatPanel({ className = '' }: ChatWidgetProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
