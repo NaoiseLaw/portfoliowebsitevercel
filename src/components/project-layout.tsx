@@ -24,7 +24,7 @@ export function ProjectLayout({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {Object.entries(project.metrics as Metric ?? {}).map(([k, v]) => (
             <Card key={k} className="p-4 text-center">
-              <div className="text-xs uppercase tracking-wide text-muted-foreground">{k}</div>
+              <div className="text-xs uppercase tracking-wide text-muted-foreground">{k.replace(/_/g, " ")}</div>
               <div className="text-xl font-semibold">{v}</div>
             </Card>
           ))}

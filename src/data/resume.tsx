@@ -1,5 +1,5 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon, NotebookIcon, Gamepad2Icon, BriefcaseIcon } from "lucide-react";
+import { HomeIcon, NotebookIcon, BriefcaseIcon } from "lucide-react";
 
 export const DATA = {
   name: "Naoise Law",
@@ -32,9 +32,8 @@ export const DATA = {
   ],
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
+    { href: "/projects", icon: BriefcaseIcon, label: "Projects" },
     { href: "/blog", icon: NotebookIcon, label: "Blog" },
-    { href: "/consulting", icon: BriefcaseIcon, label: "Consulting" },
-    { href: "/simulator", icon: Gamepad2Icon, label: "3D Simulator" },
   ],
   contact: {
     email: "naoiselaw123@gmail.com",
@@ -239,8 +238,8 @@ export const DATA = {
       title: "Reddit Racism Analyzer",
       slug: "reddit-racism-analyser",
       href: "/projects/reddit-racism-analyser",
-      dates: "September 2024",
-      location: "MISDI Hackathon",
+      dates: "2025",
+      location: "LSE MISDI Code Camp",
       featured: false,
       description:
         "AI-powered moderation platform analyzing user behavior and content for extremist content. 1st place among 10+ teams.",
@@ -254,8 +253,6 @@ export const DATA = {
       role: "Lead Developer, Solo Designer & Programmer",
       artifacts: [
         { type: "github", label: "View Code", url: "https://github.com/NaoiseLaw/reddit-racism-analyzer" },
-        { type: "slides", label: "Presentation Deck", url: "#" },
-        { type: "docs", label: "Technical Documentation", url: "#" },
       ],
     },
     {
@@ -486,7 +483,7 @@ export const DATA = {
       artifacts: [],
     },
     {
-      title: "Condensed Milk",
+      title: "Undergraduate Dissertation: The Condensed Milk Company of Ireland",
       slug: "undergraduate-dissertation-milk-company",
       href: "/projects/undergraduate-dissertation-milk-company",
       dates: "2023",

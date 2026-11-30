@@ -1,5 +1,6 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import { ProjectsGrid } from "@/components/projects-grid";
+import { HIDDEN_PROJECT_SLUGS } from "@/data/project-index";
 import { DATA } from "@/data/resume";
 
 export const metadata = {
@@ -15,6 +16,7 @@ export default function ProjectsIndex() {
     ...(DATA.consultingProjects ?? []),
     ...(DATA.otherProjects ?? []),
   ] as readonly any[];
+  const listedProjects = allProjects.filter((p) => !HIDDEN_PROJECT_SLUGS.has(p.slug));
 
   return (
     <div className="relative left-1/2 w-[min(100vw-2rem,72rem)] -translate-x-1/2">
@@ -30,7 +32,7 @@ export default function ProjectsIndex() {
         </BlurFade>
       </section>
       <section className="pb-16">
-        <ProjectsGrid projects={allProjects} />
+        <ProjectsGrid projects={listedProjects} />
       </section>
     </div>
   );
