@@ -38,22 +38,17 @@ This repository powers my personal portfolio site showcasing my product work: ca
    pnpm dev
 ### Environment variables
 
-Create a `.env.local` in the project root with:
-
-```
-NEXT_PUBLIC_SITE_URL=https://your-domain.com
-GOOGLE_API_KEY=your-google-generative-ai-key
-```
+Copy `.env.example` to `.env.local` and fill in what you need. Each variable is
+explained there. The site builds and runs with all of them empty.
 
 Notes:
-- `GOOGLE_API_KEY` is used by `/api/simulator/chat` to power live LLM chat in the simulator.
-- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (optional) enable cross-session chat memory and centralized FAQ analytics. If unset, localStorage is used per-browser only.
+- The site chat runs on the Claude API and stays off unless `CHAT_ENABLED=true`. See `CHAT_WIDGET_README.md`.
 - Never expose keys on the client; they are only read on the server.
 
 ### Security and secrets
 - `.env.local` and other env files are gitignored (see `.gitignore`).
-- Never commit real keys. If leaked, rotate the key in Google and update env.
-- The chat API has basic rate limiting and validates inputs server-side.
+- Never commit real keys. If one leaks, revoke it with the provider and issue a new one.
+- The chat API validates input and has rate and spend limits on the server.
 
    ```
 
