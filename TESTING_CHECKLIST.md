@@ -122,9 +122,9 @@
   - Should last 1-2 seconds for realistic feel
 
 - [ ] **AI responses mention specific achievements**
-  - Technical: Should mention 94% accuracy, Python, BERT
-  - Leadership: Should mention $1.5B funds, 20+ people teams
-  - Creative: Should mention government adoption, user research
+  - Technical: Should mention Python, BERT
+  - Leadership: Should mention "Ran financial operations for five PE funds ($1.5B AUM)"
+  - Creative: Should mention user research
 
 - [ ] **Each character has different personality**
   - Technical: Focus on ML, automation, technical challenges
