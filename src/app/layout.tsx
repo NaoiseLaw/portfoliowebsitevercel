@@ -1,5 +1,6 @@
 import Navbar from "@/components/navbar";
 import DropdownNav from "@/components/dropdown-nav";
+import Analytics from "@/components/analytics";
 import ChatWidget from "@/components/chat-widget";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -80,6 +81,7 @@ export default function RootLayout({
             <ChatWidget />
           </TooltipProvider>
           <SpeedInsights />
+          <Analytics />
         </ThemeProvider>
       </body>
     </html>
