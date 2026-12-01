@@ -171,9 +171,9 @@ export default function DropdownNav() {
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
               className="inline-flex items-center justify-center p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-              aria-expanded="false"
+              aria-label={isMobileMenuOpen ? "Close main menu" : "Open main menu"}
+              aria-expanded={isMobileMenuOpen}
             >
-              <span className="sr-only">Open main menu</span>
               {isMobileMenuOpen ? (
                 <XMarkIcon className="block h-6 w-6" aria-hidden="true" />
               ) : (

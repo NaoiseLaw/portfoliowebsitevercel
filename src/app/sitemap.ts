@@ -1,30 +1,23 @@
+import type { MetadataRoute } from "next";
 import { getBlogPosts } from "@/data/blog";
-import { getProjectPosts } from "@/data/projects";
 import { DATA } from "@/data/resume";
 
-export default async function sitemap() {
-  const baseUrl = DATA.url || "";
-  const blog = (await getBlogPosts()) as Array<{ slug: string }>;
-  const projects = (await getProjectPosts()) as Array<{ slug: string }>;
-  const curated = (DATA.projects as ReadonlyArray<{ href: string }>).map((p) => ({ url: `${baseUrl}${p.href}` }));
+// /simulator and /consulting redirect for now, so they are not listed.
+const STATIC_PATHS = ["/", "/projects", "/blog"] as const;
 
-  const staticRoutes = [
-    { url: `${baseUrl}/`, changeFrequency: "weekly", priority: 1 },
-    { url: `${baseUrl}/blog`, changeFrequency: "weekly" },
-    { url: `${baseUrl}/work`, changeFrequency: "weekly" },
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getBlogPosts();
+  const projects = [
+    ...DATA.projects,
+    ...DATA.consultingProjects,
+    ...DATA.otherProjects,
   ];
 
-  const blogRoutes = blog.map((p) => ({
-    url: `${baseUrl}/blog/${p.slug}`,
-    changeFrequency: "monthly",
-  }));
+  const paths = [
+    ...STATIC_PATHS,
+    ...posts.map((post) => `/blog/${post.slug}`),
+    ...projects.map((project) => `/projects/${project.slug}`),
+  ];
 
-  const projectRoutes = projects.map((p) => ({
-    url: `${baseUrl}/work/${p.slug}`,
-    changeFrequency: "monthly",
-  }));
-
-  return [...staticRoutes, ...blogRoutes, ...projectRoutes, ...curated];
+  return paths.map((path) => ({ url: `${DATA.url}${path}` }));
 }
-
-

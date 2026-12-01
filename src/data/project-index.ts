@@ -28,12 +28,3 @@ export const PROJECT_SEGMENTS: Readonly<Record<string, Segment>> = {
   "undergraduate-dissertation-milk-company": "Research",
   "research-papers-collection": "Research",
 };
-
-// Left out of the index and previous/next links. Their pages still open by direct URL.
-export const HIDDEN_PROJECT_SLUGS: ReadonlySet<string> = new Set([
-  "3d-portfolio-simulator",
-  "first-portfolio-website",
-  "todo-tool",
-  "custom-sportswear-ecommerce",
-  "instagram-growth-network",
-]);

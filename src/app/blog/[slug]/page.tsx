@@ -5,6 +5,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { buttonVariants } from "@/components/ui/button";
+
+// Every post is a file known at build time, so any other slug is a real 404.
+// Calling notFound() while rendering is not enough: loading.tsx streams a 200 first.
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();
@@ -26,7 +31,7 @@ export async function generateMetadata({
     summary: description,
     image,
   } = post.metadata;
-  let ogImage = image ? `${DATA.url}${image}` : `${DATA.url}/og?title=${title}`;
+  let ogImage = image ? `${DATA.url}${image}` : `${DATA.url}/og/${post.slug}`;
 
   return {
     title,
@@ -81,7 +86,7 @@ export default async function Blog({
             description: post.metadata.summary,
             image: post.metadata.image
               ? `${DATA.url}${post.metadata.image}`
-              : `${DATA.url}/og?title=${post.metadata.title}`,
+              : `${DATA.url}/og/${post.slug}`,
             url: `${DATA.url}/blog/${post.slug}`,
             author: {
               "@type": "Person",
@@ -104,6 +109,17 @@ export default async function Blog({
         className="prose dark:prose-invert"
         dangerouslySetInnerHTML={{ __html: post.source }}
       ></article>
+      {/* The bottom padding keeps the button clear of the fixed dock on phones. */}
+      <div className="mt-10 pb-12 sm:pb-0">
+        <a
+          href={DATA.contact.bookingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={buttonVariants()}
+        >
+          Book a 30-minute call
+        </a>
+      </div>
     </section>
   );
 }
