@@ -200,7 +200,7 @@
     
     <div id="ui-overlay">
         <h2>Meet Naoise Law</h2>
-        <p style="font-size: 18px;">💼 AI Product Manager</p>
+        <p style="font-size: 18px;">💼 Automation Analyst</p>
         <p style="font-size: 13px; margin: 5px 0;">WASD to move smoothly</p>
         <p style="font-size: 13px; margin: 5px 0;">← → to look around</p>
         <p style="font-size: 13px; margin: 5px 0;">E to interact</p>
@@ -401,9 +401,9 @@
             return group;
         }
         
-        const tech = createCharacter('Naoise Law', 'AI Product Manager - Technical', -10, -5, 0x4169e1);
-        const lead = createCharacter('Naoise Law', 'Product Leader', 0, -5, 0x228b22);
-        const creative = createCharacter('Naoise Law', 'Innovation Designer', 10, -5, 0xff6347);
+        const tech = createCharacter('Naoise Law', 'Technical questions', -10, -5, 0x4169e1);
+        const lead = createCharacter('Naoise Law', 'Teamwork questions', 0, -5, 0x228b22);
+        const creative = createCharacter('Naoise Law', 'Design questions', 10, -5, 0xff6347);
         scene.add(tech, lead, creative);
         
         // Player
@@ -502,24 +502,24 @@
         const questionSets = {
             'Technical': [
                 "Tell me about your AI and ML experience",
-                "How did you achieve 94% accuracy?",
+                "What did you build for the Code Camp?",
                 "What's your Python experience?",
-                "Tell me about the $1.5B automation",
+                "What automations have you built?",
                 "What technical challenges excite you?"
             ],
-            'Leader': [
+            'Teamwork': [
                 "Tell me about your leadership experience",
                 "How do you manage stakeholders?",
                 "What's your approach to team building?",
-                "How did you coordinate $1.5B operations?",
+                "How do you help teams adopt new tools?",
                 "Tell me about a challenging project"
             ],
-            'Designer': [
+            'Design': [
                 "What's your product discovery process?",
                 "Tell me about user research",
                 "How do you approach innovation?",
                 "What's your design thinking process?",
-                "Tell me about the government-adopted system"
+                "Tell me about a design project"
             ]
         };
         
@@ -527,8 +527,8 @@
         function refreshQuestionOptions(char) {
             if (!char) return;
             
-            const type = char.userData.role.includes('Technical') ? 'Technical' 
-                : char.userData.role.includes('Leader') ? 'Leader' : 'Designer';
+            const type = char.userData.role.includes('Technical') ? 'Technical'
+                : char.userData.role.includes('Teamwork') ? 'Teamwork' : 'Design';
             const questions = questionSets[type];
             const shuffled = questions.sort(() => Math.random() - 0.5);
             
@@ -551,10 +551,10 @@
             document.getElementById('dialogue-name').textContent = char.userData.name;
             
             const greeting = char.userData.role.includes('Technical') 
-                ? "Hi! I'm excited to discuss my AI and automation experience. I recently won LSE's hackathon building an ML platform with 94% accuracy. What would you like to know?"
-                : char.userData.role.includes('Leader')
-                ? "Hello! I've managed $1.5B in operations and led teams of 20+ people. I'd love to discuss how I can contribute to your team's success."
-                : "Hi! I'm passionate about user-centered design and innovation. My research and product work focuses on solving real user problems. What challenges are you facing?";
+                ? "Hi! Ask me about the things I have built."
+                : char.userData.role.includes('Teamwork')
+                ? "Hello! Ask me about how I work with other people."
+                : "Hi! Ask me about my product and design work.";
             
             document.getElementById('dialogue-content').innerHTML = `<p><strong>${char.userData.name}:</strong> ${greeting}</p>`;
             
@@ -564,7 +564,7 @@
                 ai: greeting
             });
             
-            const type = char.userData.role.includes('Technical') ? 'Technical' : char.userData.role.includes('Leader') ? 'Leader' : 'Designer';
+            const type = char.userData.role.includes('Technical') ? 'Technical' : char.userData.role.includes('Teamwork') ? 'Teamwork' : 'Design';
             const questions = questionSets[type];
             const shuffled = questions.sort(() => Math.random() - 0.5);
             
@@ -619,10 +619,7 @@
                     persona: {
                         name: currentCharacter.userData.name,
                         role: currentCharacter.userData.role,
-                        personality: currentCharacter.userData.role.includes('Technical') ? 'Technical and detail-oriented' 
-                            : currentCharacter.userData.role.includes('Leader') ? 'Leadership-focused and strategic' 
-                            : 'Creative and user-centered',
-                        quirk: 'Passionate about solving real problems'
+                        personality: 'Clear and factual'
                     }
                 };
                 console.log('📤 Request body:', requestBody);
@@ -753,9 +750,8 @@
                         history: [],
                         persona: {
                             name: 'Naoise Law',
-                            role: 'AI Product Manager - Technical',
-                            personality: 'Technical and detail-oriented',
-                            quirk: 'Passionate about solving real problems'
+                            role: 'Technical questions',
+                            personality: 'Clear and factual'
                         }
                     })
                 });
