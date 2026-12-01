@@ -62,6 +62,14 @@ Notes:
    - Edit `src/data/resume.tsx` for profile, roles, skills, and projects
    - Add MDX blog posts under `content/`
 
+## Tests
+
+```bash
+npm test
+```
+
+Playwright builds the site, starts it on port 3106 (override with `E2E_PORT`) and checks redirects, 404s, the sitemap and home page links over HTTP. No browser download is needed.
+
 ## Deployment
 
 Deploy to Vercel from your repository. The default configuration works out of the box.

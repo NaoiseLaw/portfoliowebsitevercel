@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ProjectLayout } from "@/components/project-layout";
 import { getProjectPosts } from "@/data/projects";
-import { HIDDEN_PROJECT_SLUGS } from "@/data/project-index";
 
 export async function generateStaticParams() {
   const allProjects = [
@@ -42,10 +41,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   ];
   const project = allProjects.find((p) => p.slug === params.slug);
   if (!project) notFound();
-  const listed = allProjects.filter((p) => !HIDDEN_PROJECT_SLUGS.has(p.slug));
-  const idx = listed.findIndex((p) => p.slug === params.slug);
-  const prev = idx > 0 ? { title: listed[idx - 1].title, href: listed[idx - 1].href } : null;
-  const next = idx >= 0 && idx < listed.length - 1 ? { title: listed[idx + 1].title, href: listed[idx + 1].href } : null;
+  const idx = allProjects.findIndex((p) => p.slug === params.slug);
+  const prev = idx > 0 ? { title: allProjects[idx - 1].title, href: allProjects[idx - 1].href } : null;
+  const next = idx >= 0 && idx < allProjects.length - 1 ? { title: allProjects[idx + 1].title, href: allProjects[idx + 1].href } : null;
 
   return (
     <section className="max-w-3xl mx-auto px-4 py-10">
