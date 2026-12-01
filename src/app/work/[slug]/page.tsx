@@ -15,10 +15,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata | undefined> {
+  const { slug } = await params;
   try {
-    const post = await getProject(params.slug);
+    const post = await getProject(slug);
     return {
       title: post.metadata.title,
       description: post.metadata.summary,
@@ -48,11 +49,12 @@ export async function generateMetadata({
 export default async function ProjectPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
+  const { slug } = await params;
   let post: Awaited<ReturnType<typeof getProject>> | null = null;
   try {
-    post = await getProject(params.slug);
+    post = await getProject(slug);
   } catch {
     notFound();
   }

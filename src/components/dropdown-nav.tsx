@@ -56,10 +56,12 @@ export default function DropdownNav() {
     };
   }, []);
 
-  // Close mobile menu on route change
-  useEffect(() => {
+  // Close mobile menu on route change (adjusted during render, so no effect is needed)
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
     setIsMobileMenuOpen(false);
-  }, [pathname]);
+  }
 
   const handleDropdownToggle = (itemName: string) => {
     setActiveDropdown(activeDropdown === itemName ? null : itemName);

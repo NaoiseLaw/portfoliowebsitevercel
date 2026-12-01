@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import { getBlogPosts } from "@/data/blog";
 import { DATA } from "@/data/resume";
 
+// Built ahead of time: the posts are files in the repo. Next 15 stopped doing this by default.
+export const dynamic = "force-static";
+
 export async function GET() {
   const posts = await getBlogPosts();
   const site = DATA.url;

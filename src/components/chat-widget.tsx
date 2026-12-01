@@ -136,6 +136,11 @@ function ChatPanel({ className = '' }: ChatWidgetProps) {
     }
   };
 
+  const closeChat = () => {
+    setIsOpen(false);
+    setIsMinimized(false);
+  };
+
   // Handle escape key to close chat
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -168,11 +173,6 @@ function ChatPanel({ className = '' }: ChatWidgetProps) {
     if (!isOpen) {
       inputRef.current?.focus();
     }
-  };
-
-  const closeChat = () => {
-    setIsOpen(false);
-    setIsMinimized(false);
   };
 
   const minimizeChat = () => {

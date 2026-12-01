@@ -14,13 +14,14 @@ export async function generateStaticParams() {
   return allProjects.filter((p: any) => p.slug).map((p: any) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
   const allProjects = [
     ...(DATA.projects || []),
     ...(DATA.consultingProjects || []),
     ...(DATA.otherProjects || [])
   ];
-  const project = allProjects.find((p) => p.slug === params.slug);
+  const project = allProjects.find((p) => p.slug === slug);
   if (!project) return {};
   return {
     title: project.title,
@@ -34,16 +35,17 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   };
 }
 
-export default function ProjectPage({ params }: { params: { slug: string } }) {
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   const allProjects = [
     ...(DATA.projects || []),
     ...(DATA.consultingProjects || []),
     ...(DATA.otherProjects || [])
   ];
-  const project = allProjects.find((p) => p.slug === params.slug);
+  const project = allProjects.find((p) => p.slug === slug);
   if (!project) notFound();
   const listed = allProjects.filter((p) => !HIDDEN_PROJECT_SLUGS.has(p.slug));
-  const idx = listed.findIndex((p) => p.slug === params.slug);
+  const idx = listed.findIndex((p) => p.slug === slug);
   const prev = idx > 0 ? { title: listed[idx - 1].title, href: listed[idx - 1].href } : null;
   const next = idx >= 0 && idx < listed.length - 1 ? { title: listed[idx + 1].title, href: listed[idx + 1].href } : null;
 
@@ -51,7 +53,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
     <section className="max-w-3xl mx-auto px-4 py-10">
       <ProjectLayout project={project} prev={prev} next={next} />
       {/* If an MDX case study exists under content/projects/[slug].mdx, show it below */}
-      <ProjectCaseStudy slug={params.slug} />
+      <ProjectCaseStudy slug={slug} />
     </section>
   );
 }
