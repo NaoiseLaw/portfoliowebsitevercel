@@ -8,6 +8,13 @@ const nextConfig = {
       { protocol: "https", hostname: "pub-83c5db439b40468498f97946200806f7.r2.dev" },
     ],
   },
+  // The interview simulator is offline until it is rebuilt (stream 8).
+  async redirects() {
+    return [
+      { source: "/simulator", destination: "/", permanent: false },
+      { source: "/simulator/:path*", destination: "/", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;
