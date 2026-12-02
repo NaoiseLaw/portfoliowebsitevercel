@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { AnimatePresence, motion, Variants } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, Variants } from "framer-motion";
 import { useMemo } from "react";
 
 interface BlurFadeTextProps {
@@ -16,6 +16,8 @@ interface BlurFadeTextProps {
   delay?: number;
   yOffset?: number;
   animateByCharacter?: boolean;
+  // Use "h1" when this text is the title of the page.
+  as?: "div" | "h1";
 }
 const BlurFadeText = ({
   text,
@@ -25,7 +27,10 @@ const BlurFadeText = ({
   delay = 0,
   yOffset = 8,
   animateByCharacter = false,
+  as: Wrapper = "div",
 }: BlurFadeTextProps) => {
+  // With reduced motion the text appears at once instead of fading and moving in.
+  const reduceMotion = useReducedMotion();
   const defaultVariants: Variants = {
     hidden: { y: yOffset, opacity: 0, filter: "blur(8px)" },
     visible: { y: -yOffset, opacity: 1, filter: "blur(0px)" },
@@ -35,7 +40,7 @@ const BlurFadeText = ({
 
   if (animateByCharacter) {
     return (
-      <div className="flex">
+      <Wrapper className="flex">
         <AnimatePresence>
           {characters.map((char, i) => (
             <motion.span
@@ -46,7 +51,8 @@ const BlurFadeText = ({
               variants={combinedVariants}
               transition={{
                 repeat: 0,
-                delay: delay + i * characterDelay,
+                delay: reduceMotion ? 0 : delay + i * characterDelay,
+                duration: reduceMotion ? 0 : undefined,
                 ease: "easeOut",
               }}
               className={cn("inline-block", className)}
@@ -56,12 +62,12 @@ const BlurFadeText = ({
             </motion.span>
           ))}
         </AnimatePresence>
-      </div>
+      </Wrapper>
     );
   }
 
   return (
-    <div className="flex">
+    <Wrapper className="flex">
       <AnimatePresence>
         <motion.span
           initial="hidden"
@@ -70,7 +76,8 @@ const BlurFadeText = ({
           variants={combinedVariants}
           transition={{
             repeat: 0,
-            delay,
+            delay: reduceMotion ? 0 : delay,
+            duration: reduceMotion ? 0 : undefined,
             ease: "easeOut",
           }}
           className={cn("inline-block", className)}
@@ -78,7 +85,7 @@ const BlurFadeText = ({
           {text}
         </motion.span>
       </AnimatePresence>
-    </div>
+    </Wrapper>
   );
 };
 
