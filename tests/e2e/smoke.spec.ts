@@ -31,8 +31,7 @@ for (const page of PAGES) {
 
     expect(response.status()).toBe(200);
     expect(html).toMatch(/<title>[^<]*Naoise Law[^<]*<\/title>/);
-    // The home page has no h1 yet; every other page does.
-    expect(html).toMatch(page === "/" ? /<h2\b/ : /<h1\b/);
+    expect(html).toMatch(/<h1\b/);
   });
 }
 
